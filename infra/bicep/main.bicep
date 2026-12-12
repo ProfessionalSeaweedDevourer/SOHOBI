@@ -197,6 +197,10 @@ module backendApp 'modules/container-app.bicep' = {
       { name: 'PG_SSLMODE', value: 'require' }
       { name: 'VWORLD_DOMAIN', value: 'https://sohobi.net' }
       { name: 'AZURE_STORAGE_CONTAINER', value: 'sohobi-logs' }
+      // 질의, 거절, 오류 로그의 Blob 저장. 이 값이 없으면 백엔드가 컨테이너 안 파일에 써서 0 스케일 때마다 사라지고,
+      // 관리자 로그 화면이 2026-03~06 이력(Blob 에 보존)을 읽지 못한다(2026-12-12 실측). 읽는 곳: backend/logger.py, log_formatter.py
+      { name: 'BLOB_LOGS_ACCOUNT', value: storage.outputs.name }
+      { name: 'BLOB_LOGS_CONTAINER', value: 'sohobi-logs' }
       // RAG는 cutover 후 pgvector 백필 전까지 비활성 — backend에 fallback 로직 있음
       { name: 'RAG_BACKEND', value: 'disabled' }
     ] : []
