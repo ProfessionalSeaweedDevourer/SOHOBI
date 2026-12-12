@@ -403,13 +403,13 @@ curl -s "$BACKEND_HOST/api/v1/logs?type=queries&limit=50" | python3 -m json.tool
 
 ## 지금 상태 확인
 
-리포와 PR, 화면과 백엔드 응답, 리비전, 모델 배포명, 이번 달 비용을 한 번에 찍는다 (읽기 전용, `gh`·`az` 로그인 필요).
+리포와 PR, 최근 워크플로 실패, 화면과 백엔드 응답, 리비전, 모델 배포명, 이번 달 비용을 한 번에 찍는다. 원격 서비스는 읽기만 한다 (로컬 git 은 fetch 만). `gh`·`az` 인증이 없으면 그 절만 건너뛴다.
 
 ```bash
 bash scripts/sohobi-status.sh
 ```
 
-상태를 물으면 Memory 나 과거 문서의 상태 줄 대신 이 스크립트 출력으로 답한다. `backend/.env` 의 `BACKEND_HOST` 가 실제 주소와 다르면 스크립트가 경고한다.
+상태를 물으면 Memory 나 과거 문서의 상태 줄 대신 이 스크립트 출력으로 답한다. 조회가 실패하면 `[조회 실패]` 줄과 종료 코드 1 로 알리고, 빈 결과는 `(없음)` 으로 찍는다. `az` 인증이 있을 때는 `backend/.env` 의 `BACKEND_HOST` 가 실제 주소와 다르면 경고한다.
 
 ## 주의 사항
 
