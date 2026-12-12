@@ -395,11 +395,21 @@ curl -s "$BACKEND_HOST/api/v1/logs?type=queries&limit=50" | python3 -m json.tool
 - Azure OpenAI 모델 배포명: **Container App env `AZURE_*_DEPLOYMENT` 가 유일한 source-of-truth**. 2026-04-20 기준 전 에이전트(router/chat/legal/finance/location/admin/signoff) `gpt-5.4-mini` 로 통일. 모델 관련 답변·문서 작성 전 반드시 실측:
 
   ```bash
-  az containerapp show --name sohobi-backend -g rg-ejp-9638 \
+  az containerapp show --name sohobi-backend -g rg-sohobi-prod \
     --query "properties.template.containers[0].env[?contains(name, 'DEPLOYMENT')].{name:name, value:value}" -o table
   ```
 
   코드·rules 파일·과거 문서의 모델 기재를 그대로 인용 금지 (stale 가능성). 임베딩은 별도: `AZURE_EMBEDDING_DEPLOYMENT` (legal용, 현재 `text-embedding-3-small` 1536d), `GOV_EMBEDDING_DEPLOYMENT` (gov용, `text-embedding-3-large` 3072d).
+
+## 지금 상태 확인
+
+리포와 PR, 최근 워크플로 실패, 화면과 백엔드 응답, 리비전, 모델 배포명, 이번 달 비용을 한 번에 찍는다. 원격 서비스는 읽기만 한다 (로컬 git 은 fetch 만). `gh`·`az` 인증이 없으면 그 절만 건너뛴다.
+
+```bash
+bash scripts/sohobi-status.sh
+```
+
+상태를 물으면 Memory 나 과거 문서의 상태 줄 대신 이 스크립트 출력으로 답한다. 조회가 실패하면 `[조회 실패]` 줄과 종료 코드 1 로 알리고, 빈 결과는 `(없음)` 으로 찍는다. `az` 인증이 있을 때는 `backend/.env` 의 `BACKEND_HOST` 가 실제 주소와 다르면 경고한다.
 
 ## 주의 사항
 
